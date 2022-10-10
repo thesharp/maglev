@@ -43,7 +43,7 @@ apply_theme() {
 
     session_fg=colour16  # black
     session_bg=colour11 # yellow
-    status_left="#[fg=$session_fg,bg=$session_bg,bold] ❐ #S #[fg=$session_bg,bg=$status_bg,nobold]$left_separator_black"
+    status_left="#[fg=$session_fg,bg=$session_bg,bold] ❐ #S #[fg=$session_bg,bg=$status_bg,nobold] "
     if [ x"`tmux -q -L tmux_theme_status_left_test -f /dev/null new-session -d \; show -g -v status-left \; kill-session`" = x"[#S] " ] ; then
         status_left="$status_left "
     fi
@@ -56,7 +56,7 @@ apply_theme() {
 
     window_status_current_fg=colour16 # black
     window_status_current_bg=colour4 # blue
-    window_status_current_format="#[fg=$window_status_bg,bg=$window_status_current_bg]$left_separator_black#[fg=$window_status_current_fg,bg=$window_status_current_bg,bold] #I $left_separator #W#F #[fg=$window_status_current_bg,bg=$status_bg,nobold]$left_separator_black"
+    window_status_current_format="#[fg=$window_status_bg,bg=$window_status_current_bg]#[fg=$window_status_current_fg,bg=$window_status_current_bg,bold] #I #W#F #[fg=$window_status_current_bg,bg=$status_bg,nobold]"
     tmux setw -g window-status-current-format "$window_status_current_format"
     tmux set -g status-justify left
 
@@ -88,7 +88,7 @@ apply_theme() {
     tmux setw -g clock-mode-colour $clock_mode_colour
 
     # status_right="︎#[fg=$time_date_fg,nobold]$right_separator %R $right_separator %a %d %b #[fg=$host_bg]$right_separator_black#[fg=$host_fg,bg=$host_bg,bold] #{battery_icon} #{battery_percentage} $right_separator CPU #{cpu_percentage} "
-    status_right="︎#{prefix_highlight}#[fg=$time_date_fg]$right_separator #[fg=$battery_empty_fg]#H #[fg=$time_date_fg,nobold]$right_separator#(uptime | rev | cut -d":" -f1 | rev | sed s/,//g ) $right_separator %a %d %b $right_separator #[fg=$clock_mode_colour]%R"
+    status_right="︎#{prefix_highlight}#[fg=$time_date_fg] #[fg=$battery_empty_fg]#H #[fg=$time_date_fg,nobold]|#(uptime | rev | cut -d":" -f1 | rev | sed s/,//g ) | %a %d %b #[fg=$clock_mode_colour]%R"
     tmux set -g status-right-length 64 \; set -g status-right "$status_right"
 }
 
