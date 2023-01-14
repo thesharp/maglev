@@ -88,7 +88,7 @@ apply_theme() {
     tmux setw -g clock-mode-colour $clock_mode_colour
 
     # status_right="︎#[fg=$time_date_fg,nobold]$right_separator %R $right_separator %a %d %b #[fg=$host_bg]$right_separator_black#[fg=$host_fg,bg=$host_bg,bold] #{battery_icon} #{battery_percentage} $right_separator CPU #{cpu_percentage} "
-    status_right="︎#{prefix_highlight}#[fg=$time_date_fg] #(uptime | rev | cut -d":" -f1 | rev | sed s/,//g ) | %a %d %b #[fg=$clock_mode_colour]%R"
+    status_right="︎#{prefix_highlight}#(/bin/bash $HOME/.tmux/plugins/kube-tmux/kube.tmux $clock_mode_colour $clock_mode_colour $time_date_fg | sed 's/:#\[fg\=colour8\]default//g')#[fg=$time_date_fg] |#(uptime | rev | cut -d":" -f1 | rev | sed s/,//g ) | %a %d %b #[fg=$clock_mode_colour]%R"
     tmux set -g status-right-length 64 \; set -g status-right "$status_right"
 }
 
