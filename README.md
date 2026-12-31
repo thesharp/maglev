@@ -36,7 +36,6 @@ set -g @plugin 'thesharp/maglev'
 set -g @plugin 'tmux-plugins/tmux-sensible'
 set -g @plugin 'tmux-plugins/tmux-resurrect'
 set -g @plugin 'tmux-plugins/tmux-continuum'
-set -g @plugin 'tmux-plugins/tmux-prefix-highlight'
 
 # Initialize tmux plugin manager
 run '~/.tmux/plugins/tpm/tpm'
@@ -45,7 +44,6 @@ run '~/.tmux/plugins/tpm/tpm'
 Some dependencies:
 - [tmux](http://tmux.github.io/)
 - [tpm](https://github.com/tmux-plugins/tpm)
-- [tmux-prefix-highlight](https://github.com/tmux-plugins/tmux-prefix-highlight)
 - [kube-tmux](https://github.com/jonmosco/kube-tmux)
 - A [Nerd Font](https://www.nerdfonts.com), for the icons and the rounded ends
 

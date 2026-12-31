@@ -6,6 +6,15 @@ pill() {
     echo "#[fg=$1,bg=$status_bg]$pill_left#[fg=default,bg=$1]$2#[fg=$1,bg=$status_bg]$pill_right"
 }
 
+# A pill that is shown, with a space before it, only while a tmux format is
+# true: pill_if FORMAT BACKGROUND TEXT
+pill_if() {
+    local text
+    text=" $(pill "$2" "#[fg=colour16]$3")"
+    # commas separate the branches of #{?...}, so those in the styles need a "#"
+    echo "#{?$1,${text//,/#,},}"
+}
+
 apply_theme() {
     # panes
     pane_border_fg=colour8 # gray
@@ -89,12 +98,15 @@ apply_theme() {
     pill_bg=colour236 # dark gray
     time_fg=colour16 # black
     time_bg=colour12 # light blue
-    status_right="#{prefix_highlight}"
+    prefix_key="$(tmux show -gv prefix | tr '[:lower:]' '[:upper:]' | sed 's/C-/^/')"
+    status_right="$(pill_if synchronize-panes colour13 Sync)"
+    status_right="$status_right$(pill_if pane_in_mode colour10 Copy)"
+    status_right="$status_right$(pill_if client_prefix colour4 "#[fg=colour231]$prefix_key")"
     status_right="$status_right $(pill $pill_bg "#[fg=colour12]$icon_kube $kube")"
     status_right="$status_right $(pill $pill_bg "#[fg=colour11]$icon_load #[fg=$status_fg]$load")"
     status_right="$status_right $(pill $pill_bg "#[fg=colour13]$icon_date #[fg=$status_fg]%a %d %b")"
     status_right="$status_right $(pill $time_bg "#[fg=$time_fg]$icon_time %R")"
-    tmux set -g status-right-length 80 \; set -g status-right "$status_right"
+    tmux set -g status-right-length 120 \; set -g status-right "$status_right"
 }
 
 apply_theme
