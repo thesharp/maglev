@@ -46,7 +46,8 @@ Some dependencies:
 - [tmux](http://tmux.github.io/)
 - [tpm](https://github.com/tmux-plugins/tpm)
 - [tmux-prefix-highlight](https://github.com/tmux-plugins/tmux-prefix-highlight)
-- [Powerline patched font](https://github.com/powerline/fonts): I specifically use [this patched Monaco](https://gist.github.com/rogual/6824790627960fc93077)
+- [kube-tmux](https://github.com/jonmosco/kube-tmux)
+- A [Nerd Font](https://www.nerdfonts.com), for the icons and the rounded ends
 
 ## Credits
 - Icon created by Katya Sotnikova from The Noun Project
